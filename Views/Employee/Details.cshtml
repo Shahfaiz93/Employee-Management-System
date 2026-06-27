@@ -1,0 +1,292 @@
+@model CRUD.Models.Employee
+
+@{
+ViewData["Title"] = "Employee Details";
+Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Employee Details</title>
+
+<link rel="stylesheet"
+      href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+<style>
+
+   body{
+    background-image:url('/images/empbg.png');
+    background-size:cover;
+    background-position:center;
+    min-height:100vh;
+    padding:30px;
+}
+    .profile-card{
+        width:550px;
+        background:white;
+        border-radius:20px;
+        overflow:hidden;
+        box-shadow:0 10px 30px rgba(0,0,0,.15);
+          max-width:700px;
+    margin:auto;
+    }
+
+    .profile-header{
+        background:linear-gradient(135deg,#0d6efd,#0a58ca);
+        color:white;
+        text-align:center;
+        padding:30px;
+    }
+
+    .profile-img{
+        width:150px;
+        height:150px;
+        border-radius:50%;
+        object-fit:cover;
+        border:5px solid white;
+        margin-top:0px;
+        background:white;
+    }
+
+    .details-section{
+        padding:30px;
+    }
+    .attendance-card{
+    border-radius:20px;
+}
+    .attendance-table{
+    max-height:350px;
+    overflow-y:auto;
+}
+    .detail-row{
+        border-bottom:1px solid #eee;
+        padding:12px 0;
+    }
+
+    .label{
+        font-weight:600;
+        color:#6c757d;
+    }
+    .employee-name{
+    font-size:28px;
+    font-weight:bold;
+    color:#0d6efd;
+}
+
+    .value{
+        font-weight:500;
+        color:#212529;
+    }
+
+    .action-btns{
+        text-align:center;
+        padding:20px;
+    }
+    .card-header{
+        margin-top:40px;
+        margin-bottom:20px;
+    }
+</style>
+</head>
+
+<body>
+<div class="container py-4">
+<div class="profile-card">
+<div class="profile-header">
+
+    <h2>Employee Profile</h2>
+
+    <p>Employee Management System</p>
+
+</div>
+
+<div class="text-center">
+
+    <img src="~/EmployeeImages/@Model.ImagePath"
+         class="profile-img" />
+
+</div>
+
+<div class="details-section">
+
+    <div class="row detail-row">
+        <div class="col-md-4 label">Employee Name</div>
+        <div class="col-md-8 value">@Model.Emp_Name</div>
+    </div>
+
+    <div class="row detail-row">
+        <div class="col-md-4 label">Age</div>
+        <div class="col-md-8 value">@Model.Emp_Age</div>
+    </div>
+
+    <div class="row detail-row">
+        <div class="col-md-4 label">Gender</div>
+        <div class="col-md-8 value">@Model.Emp_Gender</div>
+    </div>
+
+    <div class="row detail-row">
+        <div class="col-md-4 label">Date Of Joining</div>
+        <div class="col-md-8 value">
+            @Model.Emp_DOJ.ToString("dd-MMM-yyyy")
+        </div>
+    </div>
+
+    <div class="row detail-row">
+        <div class="col-md-4 label">Designation</div>
+        <div class="col-md-8 value">
+            @Model.Emp_Designation
+        </div>
+    </div>
+
+    <div class="row detail-row">
+        <div class="col-md-4 label">Salary</div>
+        <div class="col-md-8 value">
+            ₹ @Model.Emp_Salery.ToString("N0")
+        </div>
+    </div>
+
+</div>
+
+<div class="action-btns">
+
+    <a asp-action="Edit"
+       asp-route-id="@Model.EMP_Id"
+       class="btn btn-primary">
+        Edit Employee
+    </a>
+
+    <a asp-action="Index"
+       class="btn btn-secondary ms-2">
+        Back To List
+    </a>
+
+</div>
+
+</div>
+<div class="card mt-4 shadow attendance-card">
+
+    <div class="card-header bg-primary text-white text-center ">
+        <h3>Monthly Attendance Report</h3>
+    </div>
+    @{
+    var present = Model.Attendances?
+        .Count(x => x.Status == "Present");
+
+    var absent = Model.Attendances?
+        .Count(x => x.Status == "Absent");
+
+    var leave = Model.Attendances?
+        .Count(x => x.Status == "Leave");
+}
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+        <div class="card bg-success text-white shadow">
+            <div class="card-body text-center">
+                <h6>Present</h6>
+                <h2>@present</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-danger text-white shadow">
+            <div class="card-body text-center">
+                <h6>Absent</h6>
+                <h2>@absent</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-warning text-dark shadow">
+            <div class="card-body text-center">
+                <h6>Leave</h6>
+                <h2>@leave</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+    <div class="attendance-table">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @{
+                    var monthlyAttendance = Model.Attendances?
+                    .Where(a =>
+                        a.AttendanceDate.Month == DateTime.Now.Month &&
+                        a.AttendanceDate.Year == DateTime.Now.Year)
+                    .OrderByDescending(a => a.AttendanceDate);
+                }
+
+                @if (monthlyAttendance != null && monthlyAttendance.Any())
+                {
+                    @foreach (var att in monthlyAttendance)
+                    {
+                        <tr>
+
+                            <td>
+                                @att.AttendanceDate.ToString("dd-MMM-yyyy")
+                            </td>
+
+                            <td>
+
+                                @if (att.Status == "Present")
+                                {
+                                    <span class="badge bg-success">
+                                        Present
+                                    </span>
+                                }
+                                else if (att.Status == "Absent")
+                                {
+                                    <span class="badge bg-danger">
+                                        Absent
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Leave
+                                    </span>
+                                }
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="2" class="text-center">
+                            No Attendance Record Found
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+</div>
+
+</body>
+</html>

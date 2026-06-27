@@ -1,0 +1,567 @@
+@{
+ViewData["Title"] = "EMS - Employee Management System";
+Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>EMS</title>
+
+<link rel="stylesheet"
+      href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+</head>
+
+<body>
+   @if (TempData["Message"] != null)
+{
+    <script>
+        alert('@TempData["Message"]');
+    </script>
+}
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+<div class="container">
+
+    <a class="navbar-brand fw-bold fs-3" href="#">
+       <img src="/Images/logo.png" alt="EMS Logo" width="40" height="40" class="d-inline-block align-text-top me-2">
+
+    </a>
+
+    <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+
+        <span class="navbar-toggler-icon"></span>
+
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+        <ul class="navbar-nav ms-auto">
+
+            <li class="nav-item">
+                <a class="nav-link" href="#home">Home</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#about">About</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#features">Features</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" href="#contact">Contact</a>
+            </li>
+
+            <li class="nav-item ms-3">
+
+                <a asp-controller="Account"
+                   asp-action="Login"
+                   class="btn btn-primary">
+
+                    Admin Login
+
+                </a>
+
+            </li>
+
+        </ul>
+
+    </div>
+
+</div>
+</nav>
+
+<!-- Hero -->
+
+<section id="home" class="hero-section">
+<div class="hero-overlay">
+
+    <div class="container text-center text-white">
+
+        <h1 class="display-2 fw-bold animate-title">
+            Employee Management System
+        </h1>
+
+        <p class="lead mt-4">
+
+            Manage Employees, Attendance,
+            Reports, Salary Records and
+            Performance from a Single Platform.
+
+        </p>
+
+        <div class="mt-4">
+
+            
+
+            <a href="#features"
+               class="btn btn-outline-light btn-lg px-4">
+
+                Explore Features
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+<!-- About -->
+
+<section id="about" class="py-5">
+<div class="container">
+
+    <h2 class="text-center fw-bold mb-4">
+        About EMS
+    </h2>
+
+    <p class="text-center fs-5">
+
+        Employee Management System (EMS) is a
+        comprehensive web application designed
+        to simplify employee data management,
+        attendance tracking, reporting,
+        performance monitoring and administrative
+        operations.
+
+    </p>
+
+</div>
+</section>
+
+<!-- Stats -->
+
+<section class="bg-dark text-white py-5">
+<div class="container">
+
+    <div class="row text-center">
+
+        <div class="col-md-4">
+
+            <h1>500+</h1>
+
+            <p>Employees Managed</p>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <h1>99%</h1>
+
+            <p>Attendance Accuracy</p>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <h1>24/7</h1>
+
+            <p>System Availability</p>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- Features -->
+
+<section id="features" class="py-5 bg-light">
+
+<div class="container">
+
+    <h2 class="text-center fw-bold mb-5">
+        Our Features
+    </h2>
+
+    <div class="row">
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card feature-card">
+
+                <div class="card-body text-center">
+
+                    <i class="fa-solid fa-users fa-3x mb-3 text-primary"></i>
+
+                    <h5>Employee Management</h5>
+
+                    <p>
+                        Add, Edit, Delete and
+                        Manage Employee Records.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card feature-card">
+
+                <div class="card-body text-center">
+
+                    <i class="fa-solid fa-calendar-check fa-3x mb-3 text-success"></i>
+
+                    <h5>Attendance Tracking</h5>
+
+                    <p>
+                        Monitor employee attendance
+                        and working records.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card feature-card">
+
+                <div class="card-body text-center">
+
+                    <i class="fa-solid fa-file-pdf fa-3x mb-3 text-danger"></i>
+
+                    <h5>PDF & Excel Export</h5>
+
+                    <p>
+                        Generate reports in PDF
+                        and Excel format.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3 mb-4">
+
+            <div class="card feature-card">
+
+                <div class="card-body text-center">
+
+                    <i class="fa-solid fa-chart-column fa-3x mb-3 text-warning"></i>
+
+                    <h5>Dashboard Analytics</h5>
+
+                    <p>
+                        View employee statistics
+                        and business insights.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- Contact -->
+
+<section id="contact" class="contact-section py-5">
+
+    <div class="container">
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-6">
+
+                <div class="contact-card">
+
+                    <h2 class="text-center mb-4">
+                        Contact Us
+                    </h2>
+
+                    <form asp-controller="Contact"
+      asp-action="Save"
+      method="post">
+
+    <div class="mb-3">
+        <input type="text"
+               name="Name"
+               class="form-control"
+               placeholder="Your Name"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <input type="email"
+               name="Email"
+               class="form-control"
+               placeholder="Your Email"
+               required>
+    </div>
+
+    <div class="mb-3">
+        <textarea name="Message"
+                  class="form-control"
+                  rows="4"
+                  placeholder="Your Message"
+                  required></textarea>
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary w-100">
+        Send Message
+    </button>
+
+</form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+<!-- Footer -->
+<footer class="footer-section">
+
+    <div class="container">
+
+        <div class="row">
+
+            <!-- Company Info -->
+            <div class="col-md-4 mb-4">
+
+                <h3 class="footer-logo">EMS</h3>
+
+                <p>
+                    Employee Management System helps
+                    organizations manage employees,
+                    attendance, reports and workforce
+                    operations efficiently.
+                </p>
+
+            </div>
+
+            <!-- Quick Links -->
+            <div class="col-md-4 mb-4">
+
+                <h5>Quick Links</h5>
+
+                <ul class="footer-links">
+
+                    <li><a href="#home">Home</a></li>
+
+                    <li><a href="#about">About Us</a></li>
+
+                    <li><a href="#features">Features</a></li>
+
+                    <li><a href="#contact">Contact Us</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- Contact -->
+            <div class="col-md-4 mb-4">
+
+                <h5>Contact Information</h5>
+
+                <p>📍 Lucknow, Uttar Pradesh</p>
+
+                <p>📞 +91 9876543210</p>
+
+                <p>📧 admin@ems.com</p>
+
+            </div>
+
+        </div>
+
+        <hr class="footer-line">
+
+        <div class="text-center">
+
+            <p class="mb-0">
+                © 2026 Employee Management System |
+                All Rights Reserved
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+
+<style>
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+}
+
+.custom-navbar{
+    background:black;
+    backdrop-filter:blur(8px);
+}
+
+.navbar-nav .nav-item{
+    margin-left:18px;
+}
+
+.nav-link{
+    font-size:17px;
+    transition:.3s;
+}
+
+.nav-link:hover{
+    color:#0d6efd !important;
+}
+
+.hero-section{
+    height:100vh;
+
+    background-image:url('/Images/office.jpg');
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+.hero-overlay{
+
+    height:100%;
+
+    background:rgba(0,0,0,.65);
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.animate-title{
+
+    animation:fadeInUp 1.2s ease;
+
+}
+
+
+.feature-card{
+
+    border:none;
+
+    border-radius:20px;
+
+    transition:.4s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.feature-card:hover{
+
+    transform:translateY(-12px);
+
+    box-shadow:0 20px 40px rgba(13,110,253,.20);
+
+}
+
+.btn-primary{
+    border-radius:30px;
+}
+
+.btn-outline-light{
+    border-radius:30px;
+}
+.contact-section{
+    background:#f8f9fa;
+}
+
+.contact-card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.contact-card .form-control{
+    border-radius:10px;
+    padding:12px;
+}
+
+.contact-card .btn{
+    border-radius:10px;
+    padding:12px;
+}
+.footer-section{
+    background:#111827;
+    color:white;
+    padding:60px 0 20px;
+}
+
+.footer-logo{
+    font-size:32px;
+    font-weight:bold;
+    color:#0d6efd;
+}
+
+.footer-links{
+    list-style:none;
+    padding:0;
+}
+
+.footer-links li{
+    margin-bottom:10px;
+}
+
+.footer-links a{
+    text-decoration:none;
+    color:#d1d5db;
+    transition:.3s;
+}
+
+.footer-links a:hover{
+    color:#0d6efd;
+    padding-left:5px;
+}
+
+.footer-line{
+    border-color:rgba(255,255,255,.15);
+}
+
+.footer-section p{
+    color:#d1d5db;
+}
+
+</style>

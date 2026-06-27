@@ -1,0 +1,9 @@
+C:\Users\Shah Ansari\source\repos\CRUD\obj\Debug\net8.0\CRUD.csproj.AssemblyReference.cache
+C:\Users\Shah Ansari\source\repos\CRUD\obj\Debug\net8.0\rpswa.dswa.cache.json
+C:\Users\Shah Ansari\source\repos\CRUD\obj\Debug\net8.0\CRUD.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Shah Ansari\source\repos\CRUD\obj\Debug\net8.0\CRUD.AssemblyInfoInputs.cache
+C:\Users\Shah Ansari\source\repos\CRUD\obj\Debug\net8.0\CRUD.AssemblyInfo.cs
+C:\Users\Shah Ansari\source\repos\CRUD\obj\Debug\net8.0\CRUD.csproj.CoreCompileInputs.cache
+C:\Users\Shah Ansari\source\repos\CRUD\obj\Debug\net8.0\CRUD.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Shah Ansari\source\repos\CRUD\obj\Debug\net8.0\CRUD.RazorAssemblyInfo.cache
+C:\Users\Shah Ansari\source\repos\CRUD\obj\Debug\net8.0\CRUD.RazorAssemblyInfo.cs

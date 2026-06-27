@@ -1,0 +1,60 @@
+@using CRUD.Models
+
+@{
+    var employees = ViewBag.Employees as List<Employee>;
+}
+
+<h2>Mark Attendance</h2>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+
+        <label>Employee</label>
+
+        <select name="EmployeeId" class="form-control">
+
+            @foreach(var emp in employees)
+            {
+                <option value="@emp.EMP_Id">
+                    @emp.Emp_Name
+                </option>
+            }
+
+        </select>
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Date</label>
+
+        <input type="date"
+               name="AttendanceDate"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Status</label>
+
+        <select name="Status"
+                class="form-control">
+
+            <option>Present</option>
+            <option>Absent</option>
+            <option>Leave</option>
+
+        </select>
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+
+        Save Attendance
+
+    </button>
+
+</form>

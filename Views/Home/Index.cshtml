@@ -1,0 +1,142 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+@using CRUD.Models
+
+@{
+    var recentEmployees = ViewBag.RecentEmployees as List<Employee>;
+}
+
+<div class="hero-section">
+    <div class="hero-content ">
+
+        
+    </div>
+</div>
+
+<div class="container mt-4">
+
+    <h1 class="text-center mb-4">
+        Employee Management Dashboard
+    </h1>
+
+    <div class="row">
+
+        <div class="col-md-3 mb-3">
+            <div class="card bg-primary text-white shadow">
+                <div class="card-body text-center">
+                    <h5>Total Employees</h5>
+                    <h2>@ViewBag.TotalEmployees</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card bg-success text-white shadow">
+                <div class="card-body text-center">
+                    <h5>Average Age</h5>
+                    <h2>@ViewBag.AverageAge</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card bg-warning text-dark shadow">
+                <div class="card-body text-center">
+                    <h5>Departments</h5>
+                    <h2>@ViewBag.TotalDepartments</h2>
+                </div>
+            </div>
+        </div>
+         <div class="col-md-3 mb-3">
+            <div class="card bg-danger text-dark shadow">
+                <div class="card-body text-center">
+                    <h5>Total Salery </h5>
+                    <h2>  ₹@ViewBag.TotalSalery</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="text-center my-4">
+
+        <a asp-controller="Employee"
+           asp-action="Create"
+           class="btn btn-success btn-lg">
+            Add Employee
+        </a>
+
+        <a asp-controller="Employee"
+           asp-action="Index"
+           class="btn btn-primary btn-lg">
+            Employee List
+        </a>
+
+    </div>
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+            Recent Employees
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-secondary">
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Designation</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (recentEmployees != null){
+
+                    
+
+                    @foreach (var item in recentEmployees)
+                    {
+                        <tr>
+                            <td>@item.EMP_Id</td>
+                            <td>@item.Emp_Name</td>
+                            <td>@item.Emp_Age</td>
+                            <td>@item.Emp_Designation</td>
+                        </tr>
+                    }
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+<style>
+.hero-section{
+    background-image:url('/images/bg.png');
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    width:100%;
+    height:500px;
+
+   
+     margin-top:96px;
+}
+
+html,body{
+    margin:0;
+    padding:0;
+    overflow-x:hidden;
+}
+
+</style>

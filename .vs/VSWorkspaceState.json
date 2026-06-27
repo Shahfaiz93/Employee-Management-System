@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\bin",
+    "\\Controllers",
+    "\\Views",
+    "\\Views\\Account",
+    "\\Views\\Employee",
+    "\\Views\\Home",
+    "\\Views\\Shared",
+    "\\wwwroot",
+    "\\wwwroot\\Images"
+  ],
+  "SelectedNode": "\\Controllers\\EmployeeController.cs",
+  "PreviewInSolutionExplorer": false
+}

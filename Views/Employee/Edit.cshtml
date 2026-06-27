@@ -1,0 +1,242 @@
+@model CRUD.Models.Employee
+
+@{
+ViewData["Title"] = "Edit Employee";
+Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Edit Employee</title>
+
+```
+<link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+<style>
+
+    body{
+        background-image:url('/images/empbg.png');
+        background-size:cover;
+        background-position:center;
+        background-repeat:no-repeat;
+        min-height:100vh;
+
+        display:flex;
+        justify-content:center;
+        align-items:center;
+
+        padding:30px 0;
+    }
+
+    .employee-card{
+
+        width:600px;
+
+        background:#ffffff;
+
+        border-radius:20px;
+
+        padding:35px;
+
+        box-shadow:
+        0 10px 30px rgba(0,0,0,.35);
+    }
+
+    .card-header{
+
+        background:#1e293b;
+
+        color:white;
+
+        padding:15px;
+
+        border-radius:15px;
+
+        text-align:center;
+
+        margin-bottom:25px;
+    }
+
+    .form-control,
+    .form-select{
+
+        border-radius:10px;
+    }
+
+    .form-label{
+
+        font-weight:600;
+    }
+
+    .preview-img{
+
+        width:130px;
+        height:130px;
+
+        border-radius:50%;
+
+        object-fit:cover;
+
+        border:3px solid #2563eb;
+    }
+
+    .btn-save{
+
+        background:#2563eb;
+
+        color:white;
+
+        border:none;
+
+        border-radius:10px;
+
+        padding:10px 25px;
+    }
+
+    .btn-save:hover{
+
+        background:#1d4ed8;
+
+        color:white;
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+<div class="employee-card">
+
+
+<div class="card-header">
+
+    <h3>Edit Employee</h3>
+
+    <small>Employee Management System</small>
+
+</div>
+
+<form asp-action="Edit" enctype="multipart/form-data">
+
+    <input type="hidden" asp-for="EMP_Id" />
+    <input type="hidden" asp-for="ImagePath" />
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label asp-for="Emp_Name" class="form-label"></label>
+        <input asp-for="Emp_Name" class="form-control" />
+        <span asp-validation-for="Emp_Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Emp_Age" class="form-label"></label>
+        <input asp-for="Emp_Age" class="form-control" />
+        <span asp-validation-for="Emp_Age" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Emp_Gender" class="form-label"></label>
+
+        <select asp-for="Emp_Gender" class="form-select">
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+
+        <span asp-validation-for="Emp_Gender" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Emp_DOJ" class="form-label"></label>
+        <input asp-for="Emp_DOJ" type="date" class="form-control" />
+        <span asp-validation-for="Emp_DOJ" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Emp_Designation" class="form-label"></label>
+        <input asp-for="Emp_Designation" class="form-control" />
+        <span asp-validation-for="Emp_Designation" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Emp_Salery" class="form-label"></label>
+        <input asp-for="Emp_Salery" class="form-control" />
+        <span asp-validation-for="Emp_Salery" class="text-danger"></span>
+    </div>
+
+    <div class="text-center mb-3">
+
+        @if (!string.IsNullOrEmpty(Model.ImagePath))
+        {
+            <img src="~/EmployeeImages/@Model.ImagePath"
+                 id="imagePreview"
+                 class="preview-img" />
+        }
+        else
+        {
+            <img id="imagePreview"
+                 class="preview-img"
+                 style="display:none;" />
+        }
+
+    </div>
+
+    <div class="mb-3">
+
+        <label asp-for="ImageFile"
+               class="form-label"></label>
+
+        <input asp-for="ImageFile"
+               type="file"
+               class="form-control"
+               accept="image/*"
+               onchange="previewImage(event)" />
+
+    </div>
+
+    <div class="text-center">
+
+        <button type="submit"
+                class="btn-save">
+            Update Employee
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-secondary ms-2">
+            Back To List
+        </a>
+
+    </div>
+
+</form>
+</div>
+
+<script>
+
+function previewImage(event){
+
+    var reader = new FileReader();
+
+    reader.onload = function(){
+
+        var output =
+        document.getElementById('imagePreview');
+
+        output.src = reader.result;
+
+        output.style.display = 'block';
+    }
+
+    reader.readAsDataURL(event.target.files[0]);
+}
+
+</script>
+
+</body>
+</html>
